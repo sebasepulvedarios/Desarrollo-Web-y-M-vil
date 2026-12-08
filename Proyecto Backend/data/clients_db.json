@@ -1,0 +1,20 @@
+[
+  {
+    "client_id": "CLI-001",
+    "email": "ana@ejemplo.com",
+    "nombre": "Ana",
+    "direccion": "Las Condes 123",
+    "role": "cliente_auth",
+    "password_salt": "b84ed5f1bc88f782761b38827ab9d6e9",
+    "password_hash": "8bb738cc0ad7b4679a3f8e69cf9acfbf8269778a457fab04fa8b2a7434ca87d5"
+  },
+  {
+    "client_id": "CLI-002",
+    "nombre": "Lucas",
+    "email": "lucas@ejemplo.com",
+    "direccion": "Providencia 456",
+    "role": "cliente_auth",
+    "password_salt": "d776b3380177cf432398d457ef7514e5",
+    "password_hash": "96f987f5ae823ba4c88fded1145ba678281a61fdb9c23d51e500e43707fce683"
+  }
+]

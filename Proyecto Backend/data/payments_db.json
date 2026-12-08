@@ -1,0 +1,10 @@
+[
+  {
+    "payment_id": "PAY-100",
+    "order_id": "ORD-1000",
+    "client_id": "CLI-002",
+    "metodo_pago": "webpay",
+    "monto_cobrado": 25980,
+    "status": "aprobado"
+  }
+]

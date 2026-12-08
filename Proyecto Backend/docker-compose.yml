@@ -1,8 +1,12 @@
-
 services:
   clients-service:
     build: .
     container_name: happy-kids-clients
+    environment:
+      - DATA_DIR=/app/data
+      - AUTH_SECRET=happy-kids-auth-secret-key
+    volumes:
+      - ./data:/app/data
     ports:
       - "8001:8001"
     command: uvicorn clients_service:app --host 0.0.0.0 --port 8001
@@ -12,6 +16,11 @@ services:
   inventory-service:
     build: .
     container_name: happy-kids-inventory
+    environment:
+      - DATA_DIR=/app/data
+      - INVENTORY_TOKEN=super-secreto-m2m-123
+    volumes:
+      - ./data:/app/data
     ports:
       - "9001:9001"
     command: uvicorn inventory_service:app --host 0.0.0.0 --port 9001
@@ -22,8 +31,11 @@ services:
     build: .
     container_name: happy-kids-orders
     environment:
-      - INVENTORY_URL=http://inventory-service:9001/internal/stock
+      - DATA_DIR=/app/data
+      - INVENTORY_BASE_URL=http://inventory-service:9001
       - INVENTORY_TOKEN=super-secreto-m2m-123
+    volumes:
+      - ./data:/app/data
     ports:
       - "8002:8002"
     command: uvicorn orders_service:app --host 0.0.0.0 --port 8002
@@ -33,19 +45,27 @@ services:
   payments-service:
     build: .
     container_name: happy-kids-payments
+    environment:
+      - DATA_DIR=/app/data
+      - ORDERS_BASE_URL=http://orders-service:8002
+      - INVENTORY_TOKEN=super-secreto-m2m-123
+    volumes:
+      - ./data:/app/data
     ports:
       - "8003:8003"
     command: uvicorn payments_service:app --host 0.0.0.0 --port 8003
     networks:
       - happy-kids-net
-  
+
   graphql-gateway:
     build: .
     container_name: happy-kids-gateway
     environment:
-      - ORDERS_URL=http://orders-service:8002/api/v1/orders
-      - INVENTORY_URL=http://inventory-service:9001/internal/stock
+      - ORDERS_BASE_URL=http://orders-service:8002
+      - INVENTORY_BASE_URL=http://inventory-service:9001
       - INVENTORY_TOKEN=super-secreto-m2m-123
+    volumes:
+      - ./data:/app/data
     ports:
       - "8000:8000"
     command: uvicorn graphql_gateway:app --host 0.0.0.0 --port 8000

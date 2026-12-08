@@ -1,0 +1,18 @@
+[
+  {
+    "id": "PROD-101",
+    "nombre": "Oso de Peluche Educativo",
+    "emoji": "🧸",
+    "precio": 12990,
+    "desc": "Suave oso de peluche con texturas interactivas.",
+    "stock": 13
+  },
+  {
+    "id": "PROD-102",
+    "nombre": "Rompecabezas de Madera",
+    "emoji": "🧩",
+    "precio": 8500,
+    "desc": "Rompecabezas de 20 piezas con formas de animales.",
+    "stock": 30
+  }
+]

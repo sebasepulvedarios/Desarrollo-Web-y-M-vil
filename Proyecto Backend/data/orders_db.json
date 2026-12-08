@@ -1,0 +1,17 @@
+[
+  {
+    "order_id": "ORD-1000",
+    "client_id": "CLI-002",
+    "items": [
+      {
+        "producto_id": "PROD-101",
+        "nombre": "Oso de Peluche Educativo",
+        "cantidad": 2,
+        "precio_unitario": 12990,
+        "subtotal": 25980
+      }
+    ],
+    "total": 25980,
+    "estado": "pagado"
+  }
+]
