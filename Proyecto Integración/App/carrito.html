@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Happy Kids</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div id="logo">
+            <a href="index.html">
+                <img src="Happy Kids - Logo.png" alt="Happy Kids Logo" class="img-logo">
+            </a>
+        </div>
+        <div class="buscador">
+            <input type="text" id="buscar-producto" placeholder="Buscar juguetes...">
+            <button type="button" id="btn-buscar">Buscar</button>
+            <div id="sugerencias-box" class="sugerencias-box"></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="index.html#contacto">Ayuda y Contacto</a></li>
+                <li>
+                    <a href="carrito.html" class="btn-carrito">
+                        Carrito
+                        <span class="contador-carrito cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenedor-carrito">
+        <section class="lista-carrito">
+            <h2>Tu Carrito</h2>
+            <div id="lista-carrito"></div>
+        </section>
+
+        <aside class="resumen-compra">
+            <h3>Resumen de la Compra</h3>
+            <div class="fila-resumen">
+                <span>Subtotal:</span>
+                <span id="subtotal-carrito">$0</span>
+            </div>
+            <div class="fila-resumen">
+                <span>Envío estimado:</span>
+                <span id="envio-carrito">$0</span>
+            </div>
+            <hr class="linea-divisora">
+            <div class="fila-resumen total">
+                <span>Total:</span>
+                <span id="total-carrito">$0</span>
+            </div>
+            <button type="button" id="btn-proceder-pago" class="btn-pagar">Proceder al Pago</button>
+            <p class="nota-seguridad">Compra conectada a servicios de pedidos e inventario</p>
+            <div id="estado-pedido"></div>
+        </aside>
+    </main>
+
+    <footer id="contacto">
+        <div>
+            <h3>Ayuda y Contacto</h3>
+            <p>Teléfono: +56 9 1234 5678</p>
+            <p>Correo: contacto@happykids.cl</p>
+        </div>
+        <div>
+            <h3>¿Necesitas ayuda rápida?</h3>
+            <button type="button" class="btn-asistente">Habla con nuestro Asistente Virtual</button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+[
+  {
+    "order_id": "ORD-1000",
+    "client_id": "CLI-001",
+    "items": [
+      {
+        "producto_id": "PROD-101",
+        "nombre": "Oso de Peluche Educativo",
+        "cantidad": 2,
+        "precio_unitario": 12990,
+        "subtotal": 25980
+      },
+      {
+        "producto_id": "PROD-102",
+        "nombre": "Rompecabezas de Madera",
+        "cantidad": 1,
+        "precio_unitario": 8500,
+        "subtotal": 8500
+      }
+    ],
+    "total": 34480,
+    "estado": "pagado"
+  },
+  {
+    "order_id": "ORD-1001",
+    "client_id": "CLI-001",
+    "items": [
+      {
+        "producto_id": "PROD-101",
+        "nombre": "Oso de Peluche Educativo",
+        "cantidad": 2,
+        "precio_unitario": 12990,
+        "subtotal": 25980
+      },
+      {
+        "producto_id": "PROD-102",
+        "nombre": "Rompecabezas de Madera",
+        "cantidad": 1,
+        "precio_unitario": 8500,
+        "subtotal": 8500
+      }
+    ],
+    "total": 34480,
+    "estado": "pagado"
+  }
+]

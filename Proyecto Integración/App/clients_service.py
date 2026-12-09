@@ -5,9 +5,18 @@ import os
 import secrets
 
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr
 
 app = FastAPI(title="Happy Kids - Clients Service")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 DATA_DIR = os.getenv("DATA_DIR", "./data")
 DB_FILE = os.path.join(DATA_DIR, "clients_db.json")

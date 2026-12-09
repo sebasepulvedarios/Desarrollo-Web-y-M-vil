@@ -2,9 +2,18 @@ import json
 import os
 
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 app = FastAPI(title="Happy Kids - Inventory Service")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 DATA_DIR = os.getenv("DATA_DIR", "./data")
 DB_FILE = os.path.join(DATA_DIR, "inventory_db.json")

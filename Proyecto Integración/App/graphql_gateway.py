@@ -3,6 +3,7 @@ import os
 import requests
 import strawberry
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from strawberry.fastapi import GraphQLRouter
 
 ORDERS_BASE_URL = os.getenv("ORDERS_BASE_URL", "http://orders-service:8002")
@@ -98,4 +99,13 @@ schema = strawberry.Schema(query=Query)
 graphql_app = GraphQLRouter(schema)
 
 app = FastAPI(title="Happy Kids - GraphQL Gateway")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(graphql_app, prefix="/graphql")

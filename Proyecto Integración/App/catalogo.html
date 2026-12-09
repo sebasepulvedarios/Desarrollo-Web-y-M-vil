@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Happy Kids</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div id="logo">
+            <a href="index.html">
+                <img src="Happy Kids - Logo.png" alt="Happy Kids Logo" class="img-logo">
+            </a>
+        </div>
+        <div class="buscador">
+            <input type="text" id="buscar-producto" placeholder="Buscar juguetes...">
+            <button type="button" id="btn-buscar">Buscar</button>
+            <div id="sugerencias-box" class="sugerencias-box"></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="index.html#contacto">Ayuda y Contacto</a></li>
+                <li>
+                    <a href="carrito.html" class="btn-carrito">
+                        Carrito
+                        <span class="contador-carrito cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenedor-catalogo">
+        <aside class="filtros">
+            <h3>Filtros</h3>
+
+            <div class="grupo-filtro">
+                <h4>Edad</h4>
+                <label><input type="checkbox" class="filtro-edad" value="0-2"> 0 - 2 años</label>
+                <label><input type="checkbox" class="filtro-edad" value="3-5"> 3 - 5 años</label>
+                <label><input type="checkbox" class="filtro-edad" value="6-8"> 6 - 8 años</label>
+                <label><input type="checkbox" class="filtro-edad" value="9+"> +9 años</label>
+            </div>
+
+            <div class="grupo-filtro">
+                <h4>Categorías</h4>
+                <label><input type="checkbox" class="filtro-categoria" value="madera"> Madera</label>
+                <label><input type="checkbox" class="filtro-categoria" value="rompecabezas"> Rompecabezas</label>
+                <label><input type="checkbox" class="filtro-categoria" value="musicales"> Musicales</label>
+                <label><input type="checkbox" class="filtro-categoria" value="cientificos"> Científicos</label>
+            </div>
+
+            <div class="grupo-filtro">
+                <h4>Precio</h4>
+                <p>Máximo: <span id="valor-precio-max">$50.000</span></p>
+                <input type="range" id="filtro-precio" min="0" max="50000" step="500" value="50000">
+            </div>
+        </aside>
+
+        <section>
+            <div id="grilla-catalogo" class="cuadricula-productos"></div>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div>
+            <h3>Ayuda y Contacto</h3>
+            <p>Teléfono: +56 9 1234 5678</p>
+            <p>Correo: contacto@happykids.cl</p>
+        </div>
+        <div>
+            <h3>¿Necesitas ayuda rápida?</h3>
+            <button type="button" class="btn-asistente">Habla con nuestro Asistente Virtual</button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
